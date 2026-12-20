@@ -54,9 +54,10 @@ fn resolve_parent(set: InheritSet&, leaf: const u8[:], out: ResolvedChain&) -> i
     var eff_body: u8[..63] = "";
     var depth:    i64      = 0;
 
-    while true {
+    while depth < 16 {
         if visited[cur_idx] {
-            return 2;
+            let cyc_rc: i64 = 2;
+            return cyc_rc;
         }
         visited[cur_idx] = true;
         depth += 1;
