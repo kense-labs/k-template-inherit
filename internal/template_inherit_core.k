@@ -1,4 +1,4 @@
-namespace core;
+namespace template_inherit_core;
 
 import std;
 

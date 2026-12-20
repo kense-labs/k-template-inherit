@@ -1,7 +1,7 @@
 namespace template_inherit;
 
 import std;
-import .internal.core;
+import .internal.template_inherit_core;
 
 struct TemplateNode {
     name:      u8[..23] = "",
@@ -65,7 +65,7 @@ fn resolve_parent(set: InheritSet&, leaf: const u8[:], out: ResolvedChain&) -> i
             eff_body = set.nodes[cur_idx].body_slot[..];
         }
         let parent_name = set.nodes[cur_idx].parent[..];
-        if !core::has_parent(parent_name) {
+        if !template_inherit_core::has_parent(parent_name) {
             out = ResolvedChain { root_name: set.nodes[cur_idx].name[..], effective_body: eff_body[..], chain_len: depth };
             return 0;
         }
