@@ -17,5 +17,11 @@ fn main() {
 
     let rc_c = template_inherit::resolve_parent(set, "c1", res);
     assert(rc_c == 2 && template_inherit::inherit_diagnostic(rc_c) == "inheritance_cycle_detected");
+
+    // Invalid add_template, missing leaf & missing parent
+    assert(!template_inherit::add_template(set, "", "", ""));
+    assert(template_inherit::resolve_parent(set, "missing", res) == 1);
+    assert(template_inherit::add_template(set, "orphan", "ghost", "x"));
+    assert(template_inherit::resolve_parent(set, "orphan", res) == 1);
     print("E2E OK");
 }
