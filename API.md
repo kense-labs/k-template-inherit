@@ -3,8 +3,14 @@
 建议导入名为 `template_inherit`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-resolve_parent(input, options) -> Result
-inherit_diagnostic(error) -> Diagnostic
+add_template(set, name, parent, body) -> bool
+find_node(set, name) -> i64
+has_template(set, name) -> bool
+update_template(set, name, parent, body) -> bool
+remove_template(set, name) -> bool
+is_descendant_of(set, leaf, ancestor) -> bool
+resolve_parent(set, leaf, out) -> i64
+inherit_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

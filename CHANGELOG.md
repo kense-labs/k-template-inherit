@@ -2,6 +2,14 @@
 
 All notable changes to `k-template-inherit` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `has_template`, `update_template`, `remove_template`, and `is_descendant_of`.
+
+### Changed
+- Bitmask cycle detection and deferred effective-body copy in `resolve_parent`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

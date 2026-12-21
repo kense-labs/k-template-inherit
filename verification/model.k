@@ -49,4 +49,21 @@ fn main() {
             }
         }
     }
+
+    // Exercise has_template, is_descendant_of, update_template, remove_template
+    var set2 = template_inherit::InheritSet { .. };
+    assert(template_inherit::add_template(set2, "root", "", "base"));
+    assert(template_inherit::add_template(set2, "leaf", "root", ""));
+    let desc = template_inherit::is_descendant_of(set2, "leaf", "root");
+    law(idx, true, desc && template_inherit::has_template(set2, "leaf"), desc);
+    idx += 1;
+
+    let upd = template_inherit::update_template(set2, "leaf", "root", "new");
+    var r2 = template_inherit::ResolvedChain { .. };
+    let rc2 = template_inherit::resolve_parent(set2, "leaf", r2);
+    law(idx, true, upd && rc2 == 0, r2.effective_body[..] == "new");
+    idx += 1;
+
+    let rem = template_inherit::remove_template(set2, "leaf");
+    law(idx, true, rem && !template_inherit::has_template(set2, "leaf"), true);
 }
