@@ -2,7 +2,14 @@
   "scope": "模板继承链解析器 (extends + block 覆盖)，遍历子模板到根父模板并按就近覆盖合并内容，检测继承环与缺失父模板。",
   "domain": "覆盖 1..3 层继承链、直接自环、双节点环与缺失父模板共 24 组样本。",
   "mutant": [
-    "let cyc_rc: i64 = 2;",
-    "let cyc_rc: i64 = 0;"
-  ]
+    "return 2;",
+    "return 0;"
+  ],
+  "verifiedBounds": {
+    "full": 27,
+    "prefix": 26,
+    "previousFull": 24,
+    "previousSource": "d4e00a7aaef036fe648b3049eba4083143a4691c",
+    "preservedRowsSha256": "ad8e9b01b444297cc813a41254a512abfb2ad37b5bccaaf22237b3d17ecdde72"
+  }
 }
